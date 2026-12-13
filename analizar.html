@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Escribí el cultivo, mirá cómo regarlo y analizá si hoy hace falta agua.">
+  <title>Analizar riego · AgroRiego</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado compacto">
+    <div class="contenido barra">
+      <a class="logo" href="index.html">AgroRiego</a>
+      <nav aria-label="Secciones">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#recomendaciones">Recomendaciones</a>
+        <a class="actual" href="analizar.html">Analizar</a>
+      </nav>
+    </div>
+    <div class="contenido hero hero-corto">
+      <p class="marca">Herramienta</p>
+      <h1>Analizá tu cultivo</h1>
+      <p>Escribí qué vas a regar, mirá la ayuda y cargá la humedad de la tierra.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="contenido seccion" id="cultivos">
+      <h2>Qué vas a regar</h2>
+      <p class="bajada">Escribí el cultivo. Tomate, lechuga y maíz tienen atajo. Para el resto, la foto es la de la huerta y ves cómo regarlo.</p>
+      <div class="elegir" role="group" aria-label="Atajos de cultivo">
+        <button type="button" class="opcion" data-cultivo="Tomate">
+          <img src="img/tomate.jpg" alt="">
+          <span>Tomate</span>
+        </button>
+        <button type="button" class="opcion" data-cultivo="Lechuga">
+          <img src="img/lechuga.jpg" alt="">
+          <span>Lechuga</span>
+        </button>
+        <button type="button" class="opcion" data-cultivo="Maíz">
+          <img src="img/maiz.jpg" alt="">
+          <span>Maíz</span>
+        </button>
+      </div>
+      <label class="escrito" for="cultivo">
+        Cultivo que vas a regar
+        <input id="cultivo" name="cultivo" type="text" placeholder="Ej.: albahaca, zapallo, morrón" autocomplete="off">
+      </label>
+
+      <article class="ayuda tarjeta" id="ayuda">
+        <div class="ayuda-cabeza">
+          <div class="ayuda-foto">
+            <img id="foto" alt="">
+          </div>
+          <div>
+            <p class="etiqueta">Ayuda para regar</p>
+            <h3 id="nombre-cultivo"></h3>
+            <p id="resumen-cultivo"></p>
+          </div>
+        </div>
+        <ul id="necesidades" class="necesidades"></ul>
+      </article>
+    </section>
+
+    <section class="contenido seccion" id="analizar">
+      <h2>¿Hoy hace falta regar?</h2>
+      <p class="bajada">Usá el cultivo que escribiste arriba. La humedad va de 0, tierra seca, a 100, tierra saturada.</p>
+      <form id="formulario" class="tarjeta formulario">
+        <div class="campos">
+          <label>
+            Humedad de la tierra (%)
+            <input id="humedad" name="humedad" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="Ej.: 20">
+          </label>
+          <label>
+            Días sin lluvia
+            <input id="dias" name="dias" type="number" min="0" step="1" inputmode="numeric" placeholder="Ej.: 5">
+          </label>
+        </div>
+        <button type="submit" class="enviar">Analizar riego</button>
+      </form>
+
+      <section id="resultado" class="tarjeta" aria-live="polite">
+        <p class="marca-resultado">Resultado del análisis</p>
+        <div id="estado" class="estado">
+          <h3 id="titulo"></h3>
+          <p id="mensaje"></p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenido">
+      <p class="marca">AgroRiego Inteligente</p>
+      <p>La decisión usa la humedad del suelo y los días sin lluvia. Las recomendaciones están en el inicio.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
